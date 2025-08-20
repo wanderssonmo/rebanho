@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin do Sistema</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Admin • Gestão de Rebanho</div>
+  <nav>
+    <button id="logoutBtn">Sair</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="grid-2">
+    <div class="card">
+      <h2>Criar Cliente (Fazenda)</h2>
+      <form id="createClientForm">
+        <label>Nome da Fazenda
+          <input type="text" id="clientName" required>
+        </label>
+        <label>Plano
+          <select id="plan">
+            <option value="starter">Starter (até 200 animais)</option>
+            <option value="pro">Pro (até 2.000 animais)</option>
+            <option value="enterprise">Enterprise (ilimitado)</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="status">
+            <option value="active">Ativo</option>
+            <option value="suspended">Suspenso</option>
+          </select>
+        </label>
+        <button type="submit">Criar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Atribuir Usuário a Cliente</h2>
+      <form id="linkUserForm">
+        <label>UID do Usuário
+          <input type="text" id="linkUid" required placeholder="copie do painel de usuários">
+        </label>
+        <label>ID do Cliente (tenantId)
+          <input type="text" id="linkClientId" required placeholder="ID do doc da fazenda">
+        </label>
+        <label>Função
+          <select id="linkRole">
+            <option value="client_admin">Admin da Fazenda</option>
+            <option value="staff">Funcionário</option>
+          </select>
+        </label>
+        <button type="submit">Vincular</button>
+      </form>
+      <p class="muted">* No MVP usamos uma coleção <code>usuarios</code> em Firestore (sem custom claims) para vincular.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Clientes (Fazendas)</h2>
+    <table id="clientsTable">
+      <thead>
+        <tr><th>ID</th><th>Nome</th><th>Plano</th><th>Status</th><th>Animais</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script type="module" src="./firebase.js"></script>
+<script type="module" src="./admin.js"></script>
+</body>
+</html>
